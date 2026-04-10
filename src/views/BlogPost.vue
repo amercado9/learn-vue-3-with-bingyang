@@ -14,8 +14,8 @@
 
 <script setup>
 import api from '@/apis/blogPosts'
-import { ref,  watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { onMounted, ref,  watch } from 'vue'
+import {  useRoute } from 'vue-router'
 
 const blogPost = ref(null)
 const route = useRoute()
@@ -31,9 +31,16 @@ async function loadBlogPost(id) {
     }
 }
 
+onMounted(() => {
+    loadBlogPost(route.params.id)
+})
+
+
 watch(() => route.params.id, (newId, oldId) => {
     loadBlogPost(newId)
 }, { immediate: true })
+
+
 </script>
 
 <style scoped>
