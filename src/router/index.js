@@ -34,6 +34,10 @@ const router = createRouter({
                     path: '/blogPosts',
                     name: 'blogPosts',
                     component: BlogPosts,
+                    meta: {
+                        enterAnimation: 'animate__animated animate__bounceInLeft',
+                        leaveAnimation: 'animate__animated animate__bounceOutRight',
+                    },
                     redirect: { name: 'blogPostsGreeting' },
                     children: [
                         {

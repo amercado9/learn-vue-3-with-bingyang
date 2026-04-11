@@ -5,7 +5,13 @@
         </aside>
         <main class="blog-post-content-with-sidebar">
             <!-- This is the defualt router view-->
-            <router-view class="blog-post-content"></router-view>
+            <router-view class="blog-post-content" v-slot="{Component, route}">
+                 <transition mode="out-in"
+                    enter-active-class="animate__animated animate__rotateInDownLeft animate__faster"
+                    leave-active-class="animate__animated animate__rotateOutUpRight animate__faster">
+                    <component :is="Component" :key="route.path"></component>
+                </transition>
+            </router-view>
                 <!-- This is the named router view-->
             <router-view name="sidebar"></router-view>
         </main>
@@ -37,5 +43,6 @@ import router from '@/router';
         }
     }
 }
+
 
 </style>
