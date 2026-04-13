@@ -16,6 +16,20 @@ import { isAuthenticated } from '@/apis/auth';
 const router = createRouter({
     // Provide the history implementation to use. We are using the HTML5 history API here.  
     history: createWebHistory(),
+    scrollBehavior(to, from, savedPosition) { 
+
+        const scrollBehaviorOptions = {
+            top: 0,
+            behavior: 'smooth',
+        }
+        if (to.meta.scrollToElement) { 
+            scrollBehaviorOptions.el = to.meta.scrollToElement
+        }
+
+        //if the route has a saved position (like when using the browser's back button), scroll to that position.
+        //  Otherwise, scroll to the top of the page or to the specified element.
+        return savedPosition ??  scrollBehaviorOptions
+    },
     //define some routes, each route record should map to component
     routes: [
         {
@@ -53,7 +67,10 @@ const router = createRouter({
                                 default: BlogPost,
                                 sidebar: Ads,
                             },
-                            meta: { requiresAuth: true },
+                            meta: {
+                                requiresAuth: true,
+                                scrollToElement: '.blog-posts-layout'
+                            },
                         },
                     ],
                 },
