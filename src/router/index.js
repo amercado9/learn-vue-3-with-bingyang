@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
 
 // no need to import the components here, they will be lazy-loaded when the route is visited, thanks to the dynamic import syntax used in the route definitions below.
-import { isAuthenticated } from '@/apis/auth';
+import { getUserRole, isAuthenticated } from '@/apis/auth';
 
 //Create a router instance
 const router = createRouter({
@@ -33,7 +33,7 @@ const router = createRouter({
                     path: '/home',
                     name: 'home',
                     component: () => import('@/views/Home.vue'),
-                    meta: { requiresAuth: false },
+                    meta: { requiresAuth: false, title: 'Home', isNavLink: true},
                 },
                 {
                     path: '/blogPosts',
@@ -42,6 +42,8 @@ const router = createRouter({
                     meta: {
                         enterAnimation: 'animate__animated animate__bounceInLeft',
                         leaveAnimation: 'animate__animated animate__bounceOutRight',
+                        title: 'Blog Posts',
+                        isNavLink: true
                     },
                     redirect: { name: 'blogPostsGreeting' },
                     children: [
@@ -69,7 +71,7 @@ const router = createRouter({
                     path: '/about',
                     name: 'about',
                     component: () => import('@/views/About.vue'),
-                    meta: { requiresAuth: false },
+                    meta: { requiresAuth: false, title: 'About', isNavLink: true },
                 },
             ],
         },
@@ -96,6 +98,12 @@ router.beforeEach((to, from) => {
         // Redirect to the login page with the originally requested page as the redirect query parameter
         return { name: 'login', query: { redirect: to.fullPath } }
     }
+
+    const userRole = getUserRole()
+    if (to.meta.roles && !to.meta.roles.includes(userRole)) {
+        // Redirect to home page if user tries to access page without proper role
+        return { name: 'home' }
+    }   
 })
 
 
